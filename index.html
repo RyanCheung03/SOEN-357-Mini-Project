@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Designing a Mobile Health Management App | UX Case Study</title>
+  <meta name="description" content="A condensed UX case study blog for a mobile health & medication management app. SOEN 357, Concordia University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== SKIP LINK ===================== -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== HEADER / HERO ===================== -->
+  <header class="hero" id="top">
+    <div class="hero__inner container">
+      <h1 class="hero__title">Designing a Mobile Health&nbsp;Management App</h1>
+      <p class="hero__subtitle">A Medication &amp; Care Companion</p>
+      <div class="hero__meta">
+        <span>Ryan Cheung</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>Student ID: 40282200</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>February 2026</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>SOEN 357 · Concordia University</span>
+      </div>
+      <div class="hero__cta-group">
+        <a href="40282200_Mini_Project_Report.pdf" class="btn btn--primary" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Full Report (PDF)
+        </a>
+        <a href="https://www.figma.com/proto/WabGJFsqVhrlYkvTxv0PQR/SOEN-357-Prototype?node-id=1-1311&t=XixLB2EdrrMtPhdQ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A1311&show-proto-sidebar=1" class="btn btn--secondary" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Play Interactive Prototype
+        </a>
+      </div>
+      <p class="hero__note">
+        This page is a condensed summary. The full case study with complete analysis, all figures, and references is available in the PDF above.
+      </p>
+    </div>
+  </header>
+
+  <!-- ===================== LAYOUT WRAPPER ===================== -->
+  <div class="layout">
+
+    <!-- ===== STICKY TOC (desktop sidebar) ===== -->
+    <aside class="toc" aria-label="Table of contents">
+      <nav>
+        <p class="toc__label">Contents</p>
+        <ol class="toc__list">
+          <li><a href="#intro" class="toc__link"><span class="toc__num">01</span> Introduction</a></li>
+          <li><a href="#research" class="toc__link"><span class="toc__num">02</span> Research &amp; Insights</a></li>
+          <li><a href="#personas" class="toc__link"><span class="toc__num">03</span> Personas</a></li>
+          <li><a href="#journeys" class="toc__link"><span class="toc__num">04</span> User Journeys</a></li>
+          <li><a href="#storyboard" class="toc__link"><span class="toc__num">05</span> Storyboard</a></li>
+          <li><a href="#userflow" class="toc__link"><span class="toc__num">06</span> User Flow</a></li>
+          <li><a href="#design" class="toc__link"><span class="toc__num">07</span> Sketches, Wireframes &amp; Prototype</a></li>
+          <li><a href="#testing" class="toc__link"><span class="toc__num">08</span> Usability Testing</a></li>
+          <li><a href="#reflection" class="toc__link"><span class="toc__num">09</span> Reflection</a></li>
+          <li><a href="#references" class="toc__link"><span class="toc__num">10</span> References</a></li>
+        </ol>
+        <a href="40282200_Mini_Project_Report.pdf" class="toc__pdf-btn" target="_blank" rel="noopener">Full PDF ↗</a>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="main-content">
+
+      <!-- ─────────────────────────────── -->
+      <!-- 01 INTRODUCTION                 -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="intro">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">01</span>
+          <h2 class="section__title">Introduction</h2>
+        </div>
+
+        <p>This project set out to design a mobile health management app for people juggling chronic conditions, medication schedules, and medical appointments. The market is full of health apps, but that was never really the problem. The problem is that most of them make an already cognitively demanding situation harder. Missed doses, scheduling confusion, and notification fatigue are widespread, and they are rarely caused by carelessness. They are caused by poor design.</p>
+
+        <p>Medication management breaks down when daily routines are disrupted, cognitive load spikes, or a system demands too much from users who are already stretched thin. The real mismatch is between how these systems are built and how people actually think and behave under stress, distraction, and fatigue. The central question guiding this project was: <strong>how do you build something that genuinely reduces mental load rather than adding to it?</strong></p>
+
+        <p>To answer that, the project followed a structured UX process from start to finish. Primary and secondary research identified key challenges. Personas, journey maps, and a storyboard translated those findings into real user contexts. A user flow and wireframes established the structural foundation, and a high-fidelity prototype refined the interaction patterns and visual system. A usability testing plan was then designed to evaluate how well the solution holds up in practice. Lastly, a section was reserved for reflection on the UX design process. </p>
+
+        <div class="summary-box">
+          <strong>Design direction:</strong> Prioritize recognition over recall, keep navigation shallow, give users control over reminders, and surface the right information at the right moment without making people work for it.
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 02 RESEARCH                      -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="research">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">02</span>
+          <h2 class="section__title">Research &amp; Key Insights</h2>
+        </div>
+
+        <h3 class="subsection-title">Primary Research: Semi-Structured Interviews</h3>
+        <p>A mixed-methods approach combined qualitative interviews with a focused literature review. <strong>8 semi-structured interviews</strong> were conducted across a deliberately varied participant group: 2 aged 20 to 30, 3 aged 31 to 50, and 3 aged 55+. Participants ranged from managing 2+ daily medications to occasional supplements, with all having experience booking medical appointments.</p>
+        <p>Interviews covered medication routines, disruption scenarios, current tools, appointment tracking, and emotional responses to health management tasks. Responses were analyzed thematically.</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-card__num">8</span>
+            <span class="stat-card__label">Interview participants</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__num">3</span>
+            <span class="stat-card__label">Age brackets represented</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__num">4</span>
+            <span class="stat-card__label">Primary themes identified</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__num">5</span>
+            <span class="stat-card__label">Secondary sources reviewed</span>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Four Primary Themes</h3>
+
+        <div class="theme-grid">
+          <div class="theme-card">
+            <div class="theme-card__icon" aria-hidden="true">🔁</div>
+            <h4 class="theme-card__title">Routine Fragility</h4>
+            <p>Habit-based adherence fails during travel, illness, or schedule disruption. Users struggled to confirm whether a dose was already taken, increasing anxiety.</p>
+            <p><em>Design implication:</em> Visible, always-on status indicators. Recognition over recall.</p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-card__icon" aria-hidden="true">🧱</div>
+            <h4 class="theme-card__title">Complexity &amp; Abandonment</h4>
+            <p>Layered menus, excessive steps, and scattered workflows caused users to give up, even when features were helpful. The friction came from structure, not functionality.</p>
+            <p><em>Design implication:</em> Fixed bottom nav, single dominant action per screen, shallow hierarchy.</p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-card__icon" aria-hidden="true">🔕</div>
+            <h4 class="theme-card__title">Reminder Fatigue</h4>
+            <p>Repeated alarms became easy to ignore. Participants differed in interruption tolerance. Some needed persistent alerts, while others felt overwhelmed by them.</p>
+            <p><em>Design implication:</em> User-adjustable reminder frequency, sounds, and vibration intensity.</p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-card__icon" aria-hidden="true">👁️</div>
+            <h4 class="theme-card__title">Accessibility &amp; Perception</h4>
+            <p>Older participants experienced visual strain with small text and dense layouts. Even younger users described increased effort with cluttered interfaces.</p>
+            <p><em>Design implication:</em> In-app text size controls, color-blind mode, large touch targets.</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Secondary Research Highlights</h3>
+        <ul class="bullet-list">
+          <li><strong>Cognitive vulnerability:</strong> Mild cognitive impairment is significantly associated with medication non-adherence in elderly patients. Forgetfulness and difficulty with complex schedules are key drivers [1].</li>
+          <li><strong>Mental operators:</strong> Around 73 to 76% of task completion time in a mobile health record app was spent on mental processing, not physical interaction [2].</li>
+          <li><strong>Notification fatigue:</strong> User-driven notification control (Immediate / While in Use / On Demand modes) significantly reduced notification volume and phone-checking behavior in a 2-week field study with 26 participants [3].</li>
+          <li><strong>Motor &amp; perceptual constraints:</strong> Fitts' Law confirms that small or tightly spaced touch targets increase error probability, particularly for older adults and users operating under distraction.</li>
+        </ul>
+
+        <div class="summary-box">
+          <strong>Research conclusion:</strong> Breakdowns in medication management are rarely caused by a lack of effort. They arise from predictable cognitive, structural, perceptual, and contextual constraints that can be mitigated by thoughtful interface design.
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 03 PERSONAS                     -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="personas">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">03</span>
+          <h2 class="section__title">Personas</h2>
+        </div>
+
+        <p>Three distinct personas were constructed from interview themes, each embodying a different failure mode in health management. Together they ensure the design addresses a full spectrum of user needs.</p>
+
+        <!-- Persona 1 -->
+        <div class="persona-full">
+          <div class="persona-full__header">
+            <span class="persona-card__tag">Persona 1</span>
+            <h3 class="persona-full__name">Margaret Goodwin</h3>
+            <p class="persona-full__desc">Margaret represents the older adult managing multiple chronic conditions who is highly motivated to stay consistent but vulnerable to routine disruption and cognitive strain. She relies on established habits, and when those are interrupted, uncertainty replaces confidence. She seeks a system that reduces ambiguity and presents information in a calm, readable way.</p>
+          </div>
+          <figure class="fig fig--persona-sheet" data-lightbox>
+            <img src="images/Personas/Margaret Goodwin - Persona.png" alt="Full persona sheet for Margaret Goodwin" loading="lazy" />
+            <figcaption>Fig. 1 · Persona: Margaret Goodwin (click to enlarge)</figcaption>
+          </figure>
+        </div>
+
+        <!-- Persona 2 -->
+        <div class="persona-full">
+          <div class="persona-full__header">
+            <span class="persona-card__tag">Persona 2</span>
+            <h3 class="persona-full__name">Daniel Brooks</h3>
+            <p class="persona-full__desc">Daniel represents the cognitively capable but chronically overloaded user. His challenges come from constant task-switching and competing demands. He has strong working memory yet still forgets intended actions when interrupted. He values control, speed, and streamlined workflows that respect his time.</p>
+          </div>
+          <figure class="fig fig--persona-sheet" data-lightbox>
+            <img src="images/Personas/Daniel Brooks - Persona.png" alt="Full persona sheet for Daniel Brooks" loading="lazy" />
+            <figcaption>Fig. 2 · Persona: Daniel Brooks (click to enlarge)</figcaption>
+          </figure>
+        </div>
+
+        <!-- Persona 3 -->
+        <div class="persona-full">
+          <div class="persona-full__header">
+            <span class="persona-card__tag">Persona 3</span>
+            <h3 class="persona-full__name">Sofia Garcia</h3>
+            <p class="persona-full__desc">Sofia represents the low-urgency, symptom-driven health manager. Her condition does not feel pressing daily, so health management is not top of mind unless symptoms appear. She disengages quickly from systems that feel heavy or clinical, highlighting the risk of abandonment in health applications.</p>
+          </div>
+          <figure class="fig fig--persona-sheet" data-lightbox>
+            <img src="images/Personas/Sofia Garcia - Persona.png" alt="Full persona sheet for Sofia Garcia" loading="lazy" />
+            <figcaption>Fig. 3 · Persona: Sofia Garcia (click to enlarge)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 04 USER JOURNEYS                -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="journeys">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">04</span>
+          <h2 class="section__title">User Journey Mappings</h2>
+        </div>
+
+        <p>User journey mapping was used to visualize how different personas interact with the application over time, focusing on their goals, emotions, and decision points. Rather than simply outlining feature usage, the journey maps illustrate the broader context in which users engage with the system, including moments of uncertainty, friction, and reassurance.</p>
+
+        <p>This process helped translate abstract user needs into concrete interaction requirements, ensuring that the design supports not only task completion but also the <strong>emotional and cognitive experience</strong> of the user.</p>
+
+        <ul class="bullet-list">
+          <li><strong>Margaret's journey:</strong> Wakes up disrupted and can't confirm whether her morning dose was taken. Anxiety builds as she searches through a dense app. The design must provide immediate, visible status with no reconstruction from memory.</li>
+          <li><strong>Daniel's journey:</strong> A work call interrupts his morning. He forgets a dose and tries to catch up later, but multi-step navigation in other apps costs him time he doesn't have. The design must be fast and frictionless for task recovery.</li>
+          <li><strong>Sofia's journey:</strong> A generic reminder is reflexively dismissed. Later, a symptom flare-up reminds her why the app matters. The design must be lightweight enough that re-engagement feels easy, not like a chore.</li>
+        </ul>
+
+        <div class="summary-box">
+          <strong>Core insight:</strong> All three journeys converge on the same breakdown point: the moment the user is unsure whether a task was completed and the system provides no clear answer. Visible status and low-friction confirmation address all three journeys simultaneously.
+        </div>
+
+        <div class="figure-grid figure-grid--1">
+          <figure class="fig fig--landscape" data-lightbox>
+            <img src="images/Journey Maps/Margaret_JourneyMapping.png" alt="Journey map for Margaret Goodwin showing her emotional arc, touchpoints, and pain points" loading="lazy" />
+            <figcaption>Fig. 4 · Journey Map: Margaret Goodwin (click to enlarge)</figcaption>
+          </figure>
+          <figure class="fig fig--landscape" data-lightbox>
+            <img src="images/Journey Maps/Daniel_JourneyMapping.png" alt="Journey map for Daniel Brooks showing his emotional arc, touchpoints, and pain points" loading="lazy" />
+            <figcaption>Fig. 5 · Journey Map: Daniel Brooks (click to enlarge)</figcaption>
+          </figure>
+          <figure class="fig fig--landscape" data-lightbox>
+            <img src="images/Journey Maps/Sofia_JourneyMapping.png" alt="Journey map for Sofia Garcia showing her emotional arc, touchpoints, and pain points" loading="lazy" />
+            <figcaption>Fig. 6 · Journey Map: Sofia Garcia (click to enlarge)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 05 STORYBOARD                   -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="storyboard">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">05</span>
+          <h2 class="section__title">Storyboard</h2>
+        </div>
+
+        <p>A storyboard was developed to visualize a concrete scenario end-to-end: a user wakes up later than usual, is uncertain about their morning medication, opens the app, sees a clear status indicator, and marks the dose with a single tap, leaving with confidence rather than anxiety.</p>
+
+        <p>The storyboard highlights the <strong>critical moment of uncertainty</strong> (Did I already take it?) and shows how the design resolves it through immediate visual feedback rather than forcing the user to reconstruct their morning from memory.</p>
+
+        <figure class="fig fig--landscape" data-lightbox>
+          <img src="images/Storyboard.png" alt="Storyboard showing a user waking late, opening the app, confirming medication status, and marking a dose as taken" loading="lazy" />
+          <figcaption>Fig. 7 · Storyboard: Medication confirmation during routine disruption (click to enlarge)</figcaption>
+        </figure>
+
+        <div class="summary-box">
+          <strong>Design principle illustrated:</strong> Recognition over recall. The interface surfaces the answer so the user never has to reconstruct it from memory.
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 06 USER FLOW                    -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="userflow">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">06</span>
+          <h2 class="section__title">User Flow</h2>
+        </div>
+
+        <p>The user flow maps the decision paths through the application's four primary sections: <strong>Home, Medications, Calendar,</strong> and <strong>Care Team</strong>. The architecture was deliberately kept shallow, with no action requiring more than 3 taps from the home screen.</p>
+
+
+        <div class="figure-grid figure-grid--1">
+          <figure class="fig" data-lightbox>
+            <img src="images/User Flow Chart.png" alt="User flow diagram showing navigation paths through the app's four main sections" loading="lazy" />
+            <figcaption>Fig. 8 · User Flow Diagram (click to enlarge)</figcaption>
+          </figure>
+        </div>
+
+        <div class="summary-box">
+          <strong>Architecture principle:</strong> Every screen has one dominant task. Shallow hierarchy with persistent navigation creates cognitive comfort.
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 07 WIREFRAMES & PROTOTYPE       -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="design">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">07</span>
+          <h2 class="section__title">Sketches, Wireframes &amp; Prototype</h2>
+        </div>
+
+        <p>The design evolved through three fidelity levels: quick sketches to explore layout options, low-fidelity wireframes to validate information architecture, and a high-fidelity interactive prototype that demonstrates the full visual system.</p>
+
+        <h3 class="subsection-title">Key Design Decisions</h3>
+        <ul class="bullet-list">
+          <li><strong>Fixed bottom navigation:</strong> Persistent access to all four primary sections so users always know where they are without having to navigate back.</li>
+          <li><strong>Segmented controls:</strong> The Medications screen separates "Daily Schedule" from "History" in place, without pushing users to a new screen.</li>
+          <li><strong>Progressive disclosure:</strong> Appointment booking is broken into sequential steps (provider, date, time) to avoid overwhelming users with a single dense form.</li>
+          <li><strong>Centralized dashboard:</strong> Next medication, daily progress, and upcoming appointment are surfaced immediately on the home screen with no navigation needed.</li>
+          <li><strong>Card-based layout:</strong> Related content is grouped into visually distinct cards with consistent spacing, reducing perceptual overload.</li>
+          <li><strong>Singular primary action per screen:</strong> Each screen highlights one dominant control (e.g., "Mark as Taken", "Book Appointment") to eliminate decision fatigue.</li>
+          <li><strong>Notification customization:</strong> Settings allow adjustment of frequency, sound, vibration, text size, and a color-blind mode.</li>
+          <li><strong>Conversational care team:</strong> The messaging interface uses a familiar chat format to reduce psychological barriers to contacting a provider.</li>
+        </ul>
+
+        <h3 class="subsection-title">Sketches</h3>
+        <p>Initial sketches were used to rapidly explore layout options and navigation structures before committing to digital wireframes.</p>
+        <figure class="fig fig--landscape" data-lightbox>
+          <img src="images/Sketches.png" alt="Hand-drawn sketches exploring initial layout concepts and navigation structures" loading="lazy" />
+          <figcaption>Fig. 9 · Initial sketches exploring layout and navigation (click to enlarge)</figcaption>
+        </figure>
+
+        <h3 class="subsection-title">Wireframes</h3>
+        <div class="figure-grid figure-grid--3">
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/LoginScreen_Wireframe.png" alt="Wireframe of the login screen" loading="lazy" />
+            <figcaption>Fig. 10 · Wireframe: Login Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/HomeScreen_Wireframe.png" alt="Wireframe of the home screen showing medication status and daily progress" loading="lazy" />
+            <figcaption>Fig. 11 · Wireframe: Home Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/MedicationsScreen_Wireframe.png" alt="Wireframe of the medications screen with segmented daily/history tabs" loading="lazy" />
+            <figcaption>Fig. 12 · Wireframe: Medications Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/AddMedicationScreen_Wireframe.png" alt="Wireframe of the add medication screen" loading="lazy" />
+            <figcaption>Fig. 13 · Wireframe: Add Medication Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/MedsHistory_Wireframe.png" alt="Wireframe of the medication history screen" loading="lazy" />
+            <figcaption>Fig. 14 · Wireframe: Medication History</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/AppointmentsScreen_Wireframe.png" alt="Wireframe of the appointments/calendar screen" loading="lazy" />
+            <figcaption>Fig. 15 · Wireframe: Appointments Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/BookAppointment_Wireframe.png" alt="Wireframe of the book appointment flow" loading="lazy" />
+            <figcaption>Fig. 16 · Wireframe: Book Appointment</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/CareScreen_Wireframe.png" alt="Wireframe of the care team screen" loading="lazy" />
+            <figcaption>Fig. 17 · Wireframe: Care Team Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/TeamListScreen_Wireframe.png" alt="Wireframe of the team list screen" loading="lazy" />
+            <figcaption>Fig. 18 · Wireframe: Team List Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/ChatScreen_Wireframe.png" alt="Wireframe of the chat/messaging screen" loading="lazy" />
+            <figcaption>Fig. 19 · Wireframe: Chat Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/SettingsScreen_Wireframe.png" alt="Wireframe of the settings and accessibility screen" loading="lazy" />
+            <figcaption>Fig. 20 · Wireframe: Settings Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Wireframes/OverlayMenu_Wireframe.png" alt="Wireframe of the overlay menu" loading="lazy" />
+            <figcaption>Fig. 21 · Wireframe: Overlay Menu</figcaption>
+          </figure>
+        </div>
+        <div class="figma-link-row">
+          <a href="https://www.figma.com/design/8dah0UtwtHR0Hh9uBrBsMB/Wireframes?node-id=8-2058&t=KdpsjbUVqWtPhKHs-1" class="btn btn--outline" target="_blank" rel="noopener">View Wireframes in Figma ↗</a>
+        </div>
+
+        <h3 class="subsection-title">High-Fidelity Prototype</h3>
+        <div class="figure-grid figure-grid--3">
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/LoginScreen_Prototype.png" alt="High-fidelity prototype of the login screen" loading="lazy" />
+            <figcaption>Fig. 22 · Prototype: Login Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/HomeScreen_Prototype.png" alt="High-fidelity prototype of the home dashboard" loading="lazy" />
+            <figcaption>Fig. 23 · Prototype: Home Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/MedicationsScreen_Prototype.png" alt="High-fidelity prototype of the medications screen" loading="lazy" />
+            <figcaption>Fig. 24 · Prototype: Medications Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/AddMedicationScreen_Prototype.png" alt="High-fidelity prototype of the add medication screen" loading="lazy" />
+            <figcaption>Fig. 25 · Prototype: Add Medication Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/MedicationHistory_Prototype.png" alt="High-fidelity prototype of the medication history screen" loading="lazy" />
+            <figcaption>Fig. 26 · Prototype: Medication History</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/AppointmentsScreen_Prototype.png" alt="High-fidelity prototype of the appointments screen" loading="lazy" />
+            <figcaption>Fig. 27 · Prototype: Appointments Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/BookeAppointmentScreen_Prototype.png" alt="High-fidelity prototype of the book appointment flow" loading="lazy" />
+            <figcaption>Fig. 28 · Prototype: Book Appointment</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/CareScreen_Prototype.png" alt="High-fidelity prototype of the care team screen" loading="lazy" />
+            <figcaption>Fig. 29 · Prototype: Care Team Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/TeamListScreen_Prototype.png" alt="High-fidelity prototype of the team list screen" loading="lazy" />
+            <figcaption>Fig. 30 · Prototype: Team List Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/ChatScreen_Prototype.png" alt="High-fidelity prototype of the chat/messaging screen" loading="lazy" />
+            <figcaption>Fig. 31 · Prototype: Chat Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/SettingsScreen_Prototype.png" alt="High-fidelity prototype of the settings and accessibility screen" loading="lazy" />
+            <figcaption>Fig. 32 · Prototype: Settings Screen</figcaption>
+          </figure>
+          <figure class="fig fig--portrait" data-lightbox>
+            <img src="images/Prototype/OverlayMenu_Prototype.png" alt="High-fidelity prototype of the overlay menu" loading="lazy" />
+            <figcaption>Fig. 33 · Prototype: Overlay Menu</figcaption>
+          </figure>
+        </div>
+        <div class="figma-link-row">
+          <a href="https://www.figma.com/proto/WabGJFsqVhrlYkvTxv0PQR/SOEN-357-Prototype?node-id=1-1311&t=XixLB2EdrrMtPhdQ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A1311&show-proto-sidebar=1" class="btn btn--primary" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Play Interactive Prototype ↗
+          </a>
+          <a href="https://www.figma.com/design/WabGJFsqVhrlYkvTxv0PQR/SOEN-357-Prototype?node-id=0-1&t=KdpsjbUVqWtPhKHs-1" class="btn btn--outline" target="_blank" rel="noopener">View Prototype Project ↗</a>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 08 USABILITY TESTING            -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="testing">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">08</span>
+          <h2 class="section__title">Usability Testing Plan</h2>
+        </div>
+
+        <p>The usability testing plan was designed to evaluate whether the prototype effectively supports users in completing core health management tasks with minimal cognitive strain, directly addressing the three failure modes identified in research.</p>
+
+        <h3 class="subsection-title">Three Core Workflows Tested</h3>
+        <div class="task-grid">
+          <div class="task-card">
+            <span class="task-card__icon" aria-hidden="true">💊</span>
+            <h4>Medication Confirmation</h4>
+            <p><em>Scenario:</em> "You wake up later than usual and are unsure whether you took your morning medication. Using the app, confirm whether today's medication has been taken."</p>
+          </div>
+          <div class="task-card">
+            <span class="task-card__icon" aria-hidden="true">📅</span>
+            <h4>Appointment Rescheduling</h4>
+            <p><em>Scenario:</em> A conflict arises with your upcoming appointment. Find and reschedule it through the app.</p>
+          </div>
+          <div class="task-card">
+            <span class="task-card__icon" aria-hidden="true">💬</span>
+            <h4>Contacting a Provider</h4>
+            <p><em>Scenario:</em> You have a question for your doctor. Use the Care Team section to send them a message.</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Methodology &amp; Metrics</h3>
+        <ul class="bullet-list">
+          <li><strong>Platform:</strong> Maze, integrated with the interactive Figma prototype.</li>
+          <li><strong>Quantitative metrics:</strong> Task completion rates, time-on-task, misclick rates, navigation paths.</li>
+          <li><strong>Qualitative:</strong> Post-task confidence questions (e.g., "How confident are you that the medication status was clear?").</li>
+          <li><strong>Analysis approach:</strong> Click heatmaps and path analysis identify friction points; qualitative themes guide iteration priorities.</li>
+        </ul>
+
+        <div class="summary-box">
+          <strong>Testing hypothesis:</strong> Lower misclick rates and shorter task times on the medication logging flow will validate that a single-tap "Mark as Taken" with immediate visual confirmation reduces friction compared to existing apps.
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 09 REFLECTION                   -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="reflection">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">09</span>
+          <h2 class="section__title">Reflection</h2>
+        </div>
+
+        <p>Following a structured UX process was what made it possible to move from a vague idea about health management into something grounded and purposeful. Rather than jumping straight to design, the work progressed through repeated cycles of analysis, ideation, and evaluation, each pass sharpening the understanding of what users actually need.</p>
+
+        <p>Starting with personas and journey maps was more valuable than expected. It forced a shift away from thinking about features and toward thinking about motivations, frustrations, and real-world context. Recognizing that contacting a healthcare provider is not just a feature but a source of reassurance changed how the care team section was approached entirely.</p>
+
+        <p>Wireframes and prototypes played an equally important role. Low-fidelity wireframes helped focus on structure before committing to visual choices, while the interactive prototype revealed friction that simply was not visible on paper. Some actions needed clearer feedback. Some transitions were not communicating system status well enough. You can only discover those things by actually using it.</p>
+
+        <ul class="bullet-list">
+          <li><strong>Iteration was constant, not a final step.</strong> Personas were reworked when journeys revealed scenarios that were too similar. Secondary sources were swapped out when they did not honestly reflect what primary research found. The feature emphasis shifted from medication logging toward broader care management as the full picture became clearer.</li>
+          <li><strong>The hardest shift was changing how to think about software.</strong> Past projects prioritized functionality. This one required asking how something feels to use, how much effort each interaction demands, and whether it genuinely helps someone in a real situation.</li>
+          <li><strong>Designing for different users takes deliberate effort.</strong> Assuming others share the same comfort with technology is an easy trap. Personas and journey mapping helped make the differences in visual strain, hesitation under pressure, and tolerance for complexity concrete rather than abstract.</li>
+        </ul>
+
+        <div class="summary-box">
+          <strong>Overall takeaway:</strong> Good UX is not about adding more. It is about reducing effort, supporting clarity, and respecting how people actually think and behave under real conditions.
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────── -->
+      <!-- 10 REFERENCES                   -->
+      <!-- ─────────────────────────────── -->
+      <section class="section" id="references">
+        <div class="section__header">
+          <span class="section__num" aria-hidden="true">10</span>
+          <h2 class="section__title">References</h2>
+        </div>
+
+        <ol class="reference-list">
+          <li>X. He, X. Wang, B. Wang, and A. Zhu, "The association between mild cognitive impairment and medication non-adherence among elderly patients with chronic diseases," <em>Cureus</em>, vol. 15, no. 10, p. e47756, Oct. 2023. <a href="https://doi.org/10.7759/cureus.47756" target="_blank" rel="noopener">doi: 10.7759/cureus.47756</a></li>
+          <li>N. Zayim, H. Yıldız, and Y. K. Yce, "Estimating cognitive load in a mobile personal health record Application: A Cognitive Task analysis approach," <em>Healthcare Informatics Research</em>, vol. 29, no. 4, pp. 367–376, Oct. 2023. <a href="https://doi.org/10.4258/hir.2023.29.4.367" target="_blank" rel="noopener">doi: 10.4258/hir.2023.29.4.367</a></li>
+          <li>J. Kim and S. Park, "Empowering individual preferences in mobile Notifications: a balanced approach to cognitive load and information needs," <em>IEEE Xplore</em>, 2025. <a href="https://ieeexplore.ieee.org/abstract/document/10916668" target="_blank" rel="noopener">IEEE Xplore ↗</a></li>
+          <li>H.-H. Wang, "Few guesses, more success: 4 Principles to Reduce Cognitive Load in Forms," <em>Nielsen Norman Group</em>, Jul. 2025. <a href="https://www.nngroup.com/articles/4-principles-reduce-cognitive-load/" target="_blank" rel="noopener">NNGroup ↗</a></li>
+          <li>"What is Fitts' Law?," <em>The Interaction Design Foundation</em>, Aug. 2025. <a href="https://www.interaction-design.org/literature/topics/fitts-law" target="_blank" rel="noopener">IxDF ↗</a></li>
+          <li>OpenAI, "ChatGPT (image generation model)," <em>OpenAI</em>, 2025. Used to assist with image generation. <a href="https://chat.openai.com" target="_blank" rel="noopener">chat.openai.com ↗</a></li>
+        </ol>
+      </section>
+
+    </main><!-- /main-content -->
+  </div><!-- /layout -->
+
+  <!-- ===================== LIGHTBOX OVERLAY ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lightbox__close" id="lightbox-close" aria-label="Close image viewer">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="lightbox__inner">
+      <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <p class="footer__course">SOEN 357 · User Interface Design</p>
+        <p class="footer__school">Concordia University, Montreal</p>
+      </div>
+      <div class="footer__center">
+        <a href="#top" class="footer__back-top" aria-label="Back to top">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+          Back to top
+        </a>
+      </div>
+      <div class="footer__right">
+        <p class="footer__name">Ryan Cheung · 40282200</p>
+        <p class="footer__date">February 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
